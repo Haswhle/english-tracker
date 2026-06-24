@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>照照 · 30天英语口语打卡</title>
+<title>✨ 专属学习打卡</title>
 <style>
   :root {
-    --primary: #6366f1;
-    --primary-light: #818cf8;
-    --primary-dark: #4f46e5;
-    --bg: #0f0f1a;
-    --card: #1a1a2e;
-    --card-border: #2a2a3e;
-    --text: #e2e8f0;
-    --text-dim: #94a3b8;
+    --primary: #f472b6;
+    --primary-light: #f9a8d4;
+    --primary-dark: #ec4899;
+    --bg: #fdf2f8;
+    --card: #ffffff;
+    --card-border: #fce7f3;
+    --text: #1f2937;
+    --text-dim: #9ca3af;
     --green: #22c55e;
-    --green-bg: #052e16;
+    --green-bg: #f0fdf4;
     --orange: #f59e0b;
-    --orange-bg: #451a03;
+    --orange-bg: #fff7ed;
     --red: #ef4444;
-    --gray: #64748b;
+    --gray: #d1d5db;
+    --gradient: linear-gradient(135deg, #f472b6 0%, #a78bfa 100%);
+    --shadow: 0 4px 20px rgba(244, 114, 182, 0.15);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -30,26 +32,28 @@
     padding-bottom: 80px;
   }
   
-  /* ===== Header ===== */
   .header {
-    background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
-    padding: 32px 20px 24px;
+    background: var(--gradient);
+    padding: 40px 20px 30px;
     text-align: center;
     position: relative;
+    border-radius: 0 0 24px 24px;
+    box-shadow: var(--shadow);
   }
-  .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
-  .header p { font-size: 14px; opacity: .8; }
+  .header h1 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .header p { font-size: 13px; color: rgba(255,255,255,.85); }
   .streak-badge {
     display: inline-block;
-    background: rgba(255,255,255,.15);
+    background: rgba(255,255,255,.2);
     border-radius: 20px;
     padding: 4px 14px;
     font-size: 13px;
     margin-top: 10px;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-weight: 600;
   }
 
-  /* ===== Stats ===== */
   .stats-row {
     display: flex;
     gap: 10px;
@@ -59,14 +63,14 @@
     flex: 1;
     background: var(--card);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 14px;
     text-align: center;
+    box-shadow: 0 2px 8px rgba(244,114,182,.08);
   }
-  .stat-card .num { font-size: 28px; font-weight: 700; color: var(--primary-light); }
+  .stat-card .num { font-size: 28px; font-weight: 700; color: var(--primary-dark); }
   .stat-card .label { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
 
-  /* ===== Today's Tasks ===== */
   .section-title {
     font-size: 16px;
     font-weight: 600;
@@ -74,22 +78,25 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    color: var(--text);
   }
   .section-title .day-tag {
     font-size: 12px;
-    background: var(--primary);
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-weight: 500;
+    background: var(--gradient);
+    color: #fff;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-weight: 600;
   }
 
   .task-card {
     background: var(--card);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
+    border-radius: 16px;
     margin: 0 20px 10px;
     padding: 16px;
     transition: .2s;
+    box-shadow: 0 2px 8px rgba(244,114,182,.06);
   }
   .task-card.completed {
     border-color: var(--green);
@@ -102,8 +109,8 @@
   }
   .task-card .check {
     width: 22px; height: 22px; min-width: 22px;
-    border: 2px solid var(--text-dim);
-    border-radius: 6px;
+    border: 2px solid var(--gray);
+    border-radius: 8px;
     cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     font-size: 13px;
@@ -124,15 +131,14 @@
     color: var(--text-dim);
     margin-top: 8px;
     padding: 8px 10px;
-    background: rgba(255,255,255,.04);
+    background: #faf5ff;
     border-radius: 8px;
     line-height: 1.6;
   }
   .task-card .task-extra a {
-    color: var(--primary-light);
+    color: var(--primary-dark);
     text-decoration: none;
   }
-  .task-card .task-extra a:hover { text-decoration: underline; }
   .task-card .task-meta {
     display: flex;
     gap: 8px;
@@ -141,12 +147,12 @@
   }
   .task-card .task-meta span {
     font-size: 11px;
-    background: rgba(255,255,255,.06);
+    background: #fdf2f8;
     padding: 2px 8px;
-    border-radius: 4px;
-    color: var(--text-dim);
+    border-radius: 6px;
+    color: var(--primary-dark);
   }
-  .task-card .task-meta .time { color: var(--primary-light); }
+  .task-card .task-meta .time { color: var(--primary-dark); font-weight: 500; }
   .task-card .record-btn {
     display: inline-flex;
     align-items: center;
@@ -154,14 +160,14 @@
     margin-top: 10px;
     padding: 8px 16px;
     border: 1px solid var(--primary);
-    background: transparent;
-    color: var(--primary-light);
-    border-radius: 8px;
+    background: #fff;
+    color: var(--primary-dark);
+    border-radius: 10px;
     font-size: 13px;
     cursor: pointer;
     transition: .15s;
   }
-  .task-card .record-btn:hover { background: rgba(99,102,241,.12); }
+  .task-card .record-btn:hover { background: var(--bg); }
   .task-card .record-btn.recording {
     background: var(--red);
     border-color: var(--red);
@@ -172,7 +178,7 @@
     display: none;
     margin-top: 8px;
     height: 4px;
-    background: var(--red);
+    background: var(--gradient);
     border-radius: 2px;
     width: 0%;
     transition: width .3s;
@@ -182,13 +188,13 @@
     width: 100%;
   }
 
-  /* ===== Week Accordion ===== */
   .week-block {
     margin: 0 20px 10px;
     border: 1px solid var(--card-border);
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--card);
     overflow: hidden;
+    box-shadow: 0 2px 8px rgba(244,114,182,.06);
   }
   .week-header {
     padding: 14px 16px;
@@ -200,8 +206,8 @@
     align-items: center;
     user-select: none;
   }
-  .week-header:hover { background: rgba(255,255,255,.03); }
-  .week-header .arrow { transition: .2s; font-size: 12px; }
+  .week-header:hover { background: #fdf2f8; }
+  .week-header .arrow { transition: .2s; font-size: 12px; color: var(--primary); }
   .week-header.open .arrow { transform: rotate(180deg); }
   .week-body {
     max-height: 0;
@@ -215,17 +221,17 @@
     display: flex;
     align-items: center;
     padding: 12px 16px;
-    border-bottom: 1px solid rgba(255,255,255,.04);
+    border-bottom: 1px solid #fdf2f8;
     gap: 10px;
     cursor: pointer;
     transition: .1s;
   }
   .day-row:last-child { border-bottom: none; }
-  .day-row:hover { background: rgba(255,255,255,.03); }
+  .day-row:hover { background: #faf5ff; }
   .day-row .dcheck {
     width: 18px; height: 18px; min-width: 18px;
-    border: 2px solid var(--text-dim);
-    border-radius: 4px;
+    border: 2px solid var(--gray);
+    border-radius: 6px;
     display: flex; align-items: center; justify-content: center;
     font-size: 11px;
     color: transparent;
@@ -237,9 +243,8 @@
   .day-row .dtitle .sub { font-size: 11px; color: var(--text-dim); display: block; margin-top: 1px; }
   .day-row .dstatus { font-size: 11px; color: var(--gray); }
   .day-row.done .dstatus { color: var(--green); }
-  .day-row.today { background: rgba(99,102,241,.08); border-left: 3px solid var(--primary); }
+  .day-row.today { background: #fdf2f8; border-left: 3px solid var(--primary); }
 
-  /* ===== Bottom Nav ===== */
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -250,6 +255,8 @@
     display: flex;
     padding: 8px 0 env(safe-area-inset-bottom,8px) 0;
     z-index: 100;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 20px rgba(244,114,182,.08);
   }
   .bottom-nav button {
     flex: 1;
@@ -262,35 +269,33 @@
     transition: .15s;
   }
   .bottom-nav button .icon { font-size: 20px; display: block; margin-bottom: 2px; }
-  .bottom-nav button.active { color: var(--primary-light); }
+  .bottom-nav button.active { color: var(--primary-dark); font-weight: 600; }
 
-  /* ===== Pages ===== */
   .page { display: none; }
   .page.active { display: block; }
 
-  /* ===== Week Test ===== */
   .test-box {
     margin: 10px 20px;
     background: var(--card);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 16px;
+    box-shadow: 0 2px 8px rgba(244,114,182,.06);
   }
-  .test-box h4 { font-size: 14px; margin-bottom: 8px; color: var(--orange); }
+  .test-box h4 { font-size: 14px; margin-bottom: 8px; color: var(--primary-dark); }
   .test-box .q { font-size: 13px; line-height: 1.6; margin-bottom: 6px; }
-  .test-box .q strong { color: var(--primary-light); }
+  .test-box .q strong { color: var(--primary); }
 
-  /* ===== Recording List ===== */
   .rec-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 10px 20px;
-    border-bottom: 1px solid rgba(255,255,255,.04);
+    border-bottom: 1px solid #fdf2f8;
     font-size: 13px;
   }
   .rec-item .play-btn {
-    color: var(--primary-light);
+    color: var(--primary-dark);
     cursor: pointer;
     font-size: 20px;
   }
@@ -301,26 +306,26 @@
     margin-left: 12px;
   }
 
-  /* ===== Template Tab ===== */
   .template-box {
     margin: 0 20px 10px;
     background: var(--card);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 16px;
+    box-shadow: 0 2px 8px rgba(244,114,182,.06);
   }
-  .template-box h4 { font-size: 14px; margin-bottom: 6px; }
+  .template-box h4 { font-size: 14px; margin-bottom: 6px; color: var(--primary-dark); }
   .template-box p { font-size: 13px; color: var(--text-dim); line-height: 1.7; white-space: pre-wrap; }
 
-  /* ===== Check Standard ===== */
   .standard-box {
     margin: 0 20px 10px;
     background: var(--card);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 16px;
+    box-shadow: 0 2px 8px rgba(244,114,182,.06);
   }
-  .standard-box h4 { font-size: 14px; margin-bottom: 6px; color: var(--orange); }
+  .standard-box h4 { font-size: 14px; margin-bottom: 6px; color: var(--primary-dark); }
   .standard-box .item { font-size: 13px; display: flex; gap: 8px; align-items: baseline; padding: 4px 0; }
   .standard-box .item .dot { width: 6px; height: 6px; min-width: 6px; border-radius: 50%; background: var(--green); display: inline-block; }
 
@@ -329,22 +334,22 @@
     50% { opacity: .6; }
   }
 
-  /* ===== Modal ===== */
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.6);
+    background: rgba(0,0,0,.4);
     z-index: 200;
     display: none;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    backdrop-filter: blur(4px);
   }
   .modal-overlay.show { display: flex; }
   .modal-box {
     background: var(--card);
     border: 1px solid var(--card-border);
-    border-radius: 16px;
+    border-radius: 20px;
     padding: 24px;
     max-width: 500px;
     width: 100%;
@@ -361,7 +366,6 @@
     cursor: pointer;
   }
 
-  /* ===== Check-in animation ===== */
   .confetti {
     position: fixed;
     top: 0;
@@ -371,6 +375,26 @@
     pointer-events: none;
     z-index: 999;
   }
+
+  /* ===== 打卡弹窗庆祝 ===== */
+  .celebration {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--card);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+    z-index: 300;
+    box-shadow: 0 20px 60px rgba(0,0,0,.15);
+    border: 2px solid var(--primary-light);
+  }
+  .celebration.show { display: block; }
+  .celebration .big-icon { font-size: 48px; margin-bottom: 12px; }
+  .celebration .msg { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .celebration .sub { font-size: 13px; color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -378,7 +402,7 @@
 <div id="app">
   <!-- Header -->
   <div class="header">
-    <h1>📚 英语口语打卡</h1>
+    <h1>✨ 每日打卡</h1>
     <p id="todaySubtitle">第1天 · 第1周</p>
     <div class="streak-badge" id="streakBadge">🔥 连续 0 天</div>
   </div>
@@ -429,696 +453,92 @@
       <div id="modalBody"></div>
     </div>
   </div>
+
+  <!-- Celebration -->
+  <div class="celebration" id="celebration">
+    <div class="big-icon">🎉</div>
+    <div class="msg">今天全部完成！</div>
+    <div class="sub">太棒了，继续保持 ✨</div>
+  </div>
 </div>
 
 <script>
-// ========== DATA ==========
+// ========== 30天计划数据 ==========
 const DATA = {
   W1: {
-    theme: '敢开口·建立英语输出习惯',
+    theme: '第一周 · 建立习惯',
     days: [
-      {
-        title: '自我介绍',
-        task: '录音1分钟介绍自己',
-        phrases: [
-          "My name is...",
-          "I'm a... majoring in...",
-          "I'm from...",
-          "I'm currently a junior at...",
-          "Nice to meet you."
-        ],
-        template: `Hi, my name is [你的名字]. I'm a junior majoring in International Trade at [学校名]. I'm from [城市]. In my free time, I like [爱好]. I'm really excited to improve my English and become more confident in speaking. That's all about me — thank you!`,
-        check: [
-          "是否完整说了1分钟？",
-          "是否包含了姓名、专业、学校？",
-          "有没有长时间停顿（>3秒）？",
-          "语速是否自然？"
-        ],
-        video: "BBC 6 Minute English: How to introduce yourself",
-        videoUrl: null,
-        shadowing: "BBC 6 Minute English 片段跟读（前2分钟）",
-        listening: "VOA慢速英语：自我介绍场景听力"
-      },
-      {
-        title: '我的大学',
-        task: '录音1分钟介绍你的大学',
-        phrases: [
-          "My university is located in...",
-          "It's famous for...",
-          "There are... students on campus.",
-          "The campus is...",
-          "I spend most of my time at..."
-        ],
-        template: `I study at [学校名]. It's located in [城市]. Our campus is [大/小/漂亮]. My favorite place on campus is the library, because it's quiet and I can focus. I usually have [数字] classes every day. After class, I like to hang out with my friends in the cafeteria. I really enjoy my university life.`,
-        check: [
-          "是否说满1分钟？",
-          "描述是否具体（至少2个关于学校的细节）？",
-          "有没有用到介词短语（in, at, on）？",
-          "发音是否清晰？"
-        ],
-        video: "BBC 6 Minute English: Student Life",
-        videoUrl: null,
-        shadowing: "BBC Student Life 片段跟读",
-        listening: "VOA慢速：My University"
-      },
-      {
-        title: '我的专业',
-        task: '录音1分钟介绍你的专业',
-        phrases: [
-          "I'm majoring in International Trade.",
-          "We learn about...",
-          "I find it interesting because...",
-          "In the future, I want to work in...",
-          "My favorite course is..."
-        ],
-        template: `I'm majoring in International Trade. In this major, I learn about import and export, logistics, and global markets. My favorite course is International Marketing, because it's very practical. I think International Trade is a great major, especially because China is so connected to the world. After graduation, I want to work as a foreign trade specialist.`,
-        check: [
-          "是否解释了这个专业是学什么的？",
-          "是否说了为什么喜欢这个专业？",
-          "有没有将来说的方向？",
-          "用时是否≥1分钟？"
-        ],
-        video: "BBC 6 Minute English: Global Trade",
-        videoUrl: null,
-        shadowing: "BBC Global Trade 前2分钟跟读",
-        listening: "VOA：International Trade Explained"
-      },
-      {
-        title: '我的家乡',
-        task: '录音1分钟介绍家乡',
-        phrases: [
-          "I come from...",
-          "It's a [big/small/city/town/village].",
-          "It's known for...",
-          "The weather there is...",
-          "People there are very..."
-        ],
-        template: `I come from [城市]. It's a medium-sized city in [省份]. It's known for its [特色美食/景点]. The weather is [四季分明/温暖/寒冷]. The people there are very friendly and hardworking. Every time I go back home, I always eat [特色食物]. I really love my hometown.`,
-        check: [
-          "是否说了在哪里、是什么风格的城市？",
-          "有没有出名的东西（食物/景点）？",
-          "有没有个人的情感表达？",
-          "是否有语法错误（特别是there be）？"
-        ],
-        video: "Rachel's English: How to Describe a Place",
-        videoUrl: null,
-        shadowing: "Rachel's English 风景描述片段",
-        listening: "VOA：Places Around the World"
-      },
-      {
-        title: '兴趣爱好',
-        task: '录音1分钟介绍兴趣爱好',
-        phrases: [
-          "In my free time, I enjoy...",
-          "I started this hobby when...",
-          "What I like most about it is...",
-          "I usually [do hobby] on weekends.",
-          "It helps me relax."
-        ],
-        template: `In my free time, I enjoy [爱好]. I started this hobby when I was [年龄]. What I like most about it is that it helps me relax after a busy day. I usually do it on weekends with my friends. I also like [另一个爱好] when I'm alone. Hobbies are important because they make life more colorful.`,
-        check: [
-          "是否说了1-2个爱好？",
-          "有没有解释为什么喜欢？",
-          "是否说了频率（how often）？",
-          "有没有用enjoy/like/love等动词？"
-        ],
-        video: "Learn English with TV Series: Friends Hobbies Scene",
-        videoUrl: null,
-        shadowing: "Friends片段跟读",
-        listening: "BBC 6 Minute English: The Benefits of Hobbies"
-      },
-      {
-        title: '我的一天',
-        task: '录音1分钟描述你的一天',
-        phrases: [
-          "I usually wake up at...",
-          "After that, I...",
-          "In the afternoon, I...",
-          "In the evening, I...",
-          "Before bed, I..."
-        ],
-        template: `I usually wake up at 7 AM. After that, I brush my teeth and have breakfast. I go to class at 8. In the afternoon, I usually study in the library or do my homework. In the evening, I practice my English speaking for about 2 hours. Before bed, I watch a short video and then go to sleep at around 11 PM.`,
-        check: [
-          "是否按时间顺序描述？",
-          "至少说了3个时间段（上午/下午/晚上）？",
-          "有没有时间连接词（after that, then, before）？",
-          "是否有常用动词的时态错误？"
-        ],
-        video: "Rachel's English: Daily Routine Vocabulary",
-        videoUrl: null,
-        shadowing: "Rachel's English 日常活动跟读",
-        listening: "VOA：A Day in My Life"
-      },
-      {
-        title: '周总结',
-        task: '录音2分钟总结本周学习',
-        phrases: [
-          "This week I learned...",
-          "My biggest challenge was...",
-          "I feel... about my progress.",
-          "Next week I want to...",
-          "One thing I need to improve is..."
-        ],
-        template: `This week was my first week of English speaking practice. I learned how to introduce myself, talk about my university, my major, my hometown, my hobbies, and my daily routine. My biggest challenge was speaking without stopping — sometimes I didn't know the right word. But I feel more confident than last week. Next week I want to learn more useful phrases and speak more naturally. One thing I need to improve is my pronunciation.`,
-        check: [
-          "是否说满2分钟？",
-          "是否回顾了本周学习内容？",
-          "是否有自我反思（困难/进步）？",
-          "是否有下周计划？"
-        ],
-        video: "BBC 6 Minute English: Learning English",
-        videoUrl: null,
-        shadowing: "复述本周所有跟读内容的精选部分",
-        listening: "本周所有跟读材料回放"
-      }
+      { title: '自我介绍', task: '录音1分钟介绍自己', phrases: ['My name is...', "I'm a...", "I'm from...", "I'm currently a...", 'Nice to meet you.'], template: 'Hi, my name is [你的名字]. I\'m a [专业] major at [学校]. I\'m from [城市]. In my free time, I like [爱好]. I\'m excited to improve myself every day!', check: ['是否完整说了1分钟？', '是否包含了姓名、专业、学校？', '有没有长时间停顿？', '语速是否自然？'], video: '推荐：BBC 6 Minute English', listening: 'VOA慢速英语' },
+      { title: '我的大学', task: '录音1分钟介绍你的大学', phrases: ['My university is located in...', "It's famous for...", 'The campus is...'], template: 'I study at [学校]. It\'s located in [城市]. My favorite place is the library. I have [数字] classes every day. I really enjoy my university life.', check: ['是否说满1分钟？', '描述是否具体？', '发音是否清晰？'], video: 'BBC 6 Minute English: Student Life', listening: 'VOA：My University' },
+      { title: '我的专业', task: '录音1分钟介绍你的专业', phrases: ["I'm majoring in...", 'We learn about...', 'My favorite course is...'], template: "I'm majoring in [专业]. I learn about [内容]. My favorite course is [课程]. After graduation, I want to work in [方向].", check: ['是否解释了专业？', '是否说了喜欢的原因？', '有没有未来方向？'], video: 'BBC 6 Minute English', listening: 'VOA慢速英语' },
+      { title: '我的家乡', task: '录音1分钟介绍家乡', phrases: ['I come from...', "It's a [big/small] city.", "It's known for..."], template: 'I come from [城市]. It\'s a [大/小] city in [省份]. It\'s known for [特色]. The people there are very friendly.', check: ['是否说了家乡特色？', '有没有个人情感表达？'], video: "Rachel's English", listening: 'VOA：Places Around the World' },
+      { title: '兴趣爱好', task: '录音1分钟介绍兴趣爱好', phrases: ['In my free time, I enjoy...', 'I started this when...', 'It helps me relax.'], template: 'In my free time, I enjoy [爱好]. I started this when I was [年龄]. It helps me relax after a busy day.', check: ['是否说了1-2个爱好？', '有没有解释原因？'], video: 'Friends Scene', listening: 'BBC 6 Minute English: Hobbies' },
+      { title: '我的一天', task: '录音1分钟描述你的一天', phrases: ['I usually wake up at...', 'After that, I...', 'In the evening, I...'], template: 'I usually wake up at 7 AM. After breakfast, I go to class. In the afternoon, I study. In the evening, I practice English. Before bed, I read.', check: ['是否按时间顺序？', '是否说了3个时间段？', '时态正确吗？'], video: "Rachel's English", listening: 'VOA：A Day in My Life' },
+      { title: '周总结', task: '录音2分钟总结本周', phrases: ['This week I learned...', 'My biggest challenge was...', 'Next week I want to...'], template: 'This week I learned how to introduce myself. My biggest challenge was speaking without stopping. I feel more confident now. Next week I want to improve my pronunciation.', check: ['是否说满2分钟？', '有总结和反思吗？', '有下周计划吗？'], video: 'BBC 6 Minute English', listening: '本周材料回放' }
     ],
-    test: {
-      questions: [
-        "请用英语介绍自己（至少5句话）",
-        "请说3个描述家乡的形容词",
-        "请翻译：'我是一名大三学生，主修国际贸易。'",
-        "请用3句话描述你的一天",
-        "请说出5个与大学有关的英语单词"
-      ]
-    }
+    test: ['请用英语介绍自己（至少5句）', '请说3个描述家乡的形容词', '请用3句话描述你的一天', '请说出5个与你专业有关的英语单词']
   },
-
   W2: {
-    theme: '建立英语反应能力',
+    theme: '第二周 · 提升反应速度',
     days: [
-      {
-        title: '大学生活',
-        task: '录音2分钟，重点使用万能表达',
-        phrases: ["It depends on...", "Actually...", "To be honest..."],
-        template: `Day8 录音模板（2分钟）
-- Actually, university life is quite busy.
-- To be honest, I didn't expect it to be so challenging.
-- It depends on the major you choose.
-
-扩展话题：大学生活 面试常问
-Q: How do you like your university life?
-A: Actually, I really enjoy it. There are a lot of activities.
-
-Q: What's your favorite part?
-A: To be honest, I love the library. It depends on the day, but I usually study there.`,
-        check: ["有没有使用至少2个万能表达？", "是否说满2分钟？", "是否自然？"],
-        video: "Learn English with TV Series: University Scenes",
-        videoUrl: null,
-        shadowing: "TV Series 大学场景对话跟读",
-        listening: "BBC 6 Minute English: Student Life in the UK"
-      },
-      {
-        title: '实习经历',
-        task: '录音2分钟，重点使用万能表达',
-        phrases: ["In my opinion...", "From my perspective...", "That's a good question."],
-        template: `Day9 录音模板（2分钟）
-- That's a good question. Actually, I haven't had an internship yet.
-- In my opinion, internship is very important for our future career.
-- From my perspective, it's better to start early.
-
-扩展话题：实习经历
-Q: Have you ever had an internship?
-A: That's a good question. Actually, I haven't, but I'm planning to.
-
-Q: What kind of internship do you want?
-A: In my opinion, foreign trade internship is the best for my major.`,
-        check: ["是否使用了In my opinion？", "有无思考停顿但自然？", "是否≥2分钟？"],
-        video: "Learn English with TV Series: Office Scenes",
-        videoUrl: null,
-        shadowing: "办公室对话场景跟读",
-        listening: "BBC 6 Minute English: Internships"
-      },
-      {
-        title: '最喜欢的App',
-        task: '录音2分钟，重点使用万能表达',
-        phrases: ["I think...", "The reason is...", "For me...", "Personally..."],
-        template: `Day10 录音模板（2分钟）
-- Personally, my favorite app is Douyin.
-- I think it's very entertaining.
-- The reason is that the content is short and fun.
-
-其他可选择App：小红书、微信、B站、淘宝
-- For me, I use it every day.
-- I think it helps me learn new things.`,
-        check: ["是否用了Personally/I think？", "是否解释了原因？", "是否≥2分钟？"],
-        video: "Rachel's English: Talking About Technology",
-        videoUrl: null,
-        shadowing: "Rachel's English 科技话题跟读",
-        listening: "BBC 6 Minute English: Social Media"
-      },
-      {
-        title: '难忘经历',
-        task: '录音2分钟，重点使用万能表达',
-        phrases: ["I remember...", "It was unforgettable...", "What struck me most was...", "Actually..."],
-        template: `Day11 录音模板（2分钟）
-- Actually, I have many unforgettable experiences.
-- I remember when I first entered university.
-- What struck me most was the feeling of freedom.
-
-扩展话题
-Q: Tell me about a memorable trip.
-A: I remember going to [城市]. Actually, it was my first time traveling alone.`,
-        check: ["是否用了过去时态？", "是否有具体细节？", "是否自然叙述？", "≥2分钟？"],
-        video: "Learn English with TV Series: Storytelling",
-        videoUrl: null,
-        shadowing: "故事讲述片段跟读",
-        listening: "VOA：Storytelling in English"
-      },
-      {
-        title: '跨境电商',
-        task: '录音2分钟，练习商务场景',
-        phrases: ["Cross-border e-commerce is...", "Platforms like...", "It has grown rapidly.", "In my opinion..."],
-        template: `Day12 录音模板（2分钟）
-- In my opinion, cross-border e-commerce is the future.
-- Platforms like AliExpress and Amazon connect buyers worldwide.
-- Actually, it has grown rapidly in the past few years.
-
-扩展话题
-Q: Why is cross-border e-commerce important?
-A: From my perspective, it makes global trade easier and faster.`,
-        check: ["是否使用了2个专业词汇？", "是否表达了观点？", "≥2分钟？"],
-        video: "BBC 6 Minute English: Global Trade & E-commerce",
-        videoUrl: null,
-        shadowing: "BBC E-commerce片段跟读",
-        listening: "VOA：E-commerce in China"
-      },
-      {
-        title: 'AI工具',
-        task: '录音2分钟，讨论AI',
-        phrases: ["I use AI tools like...", "AI helps me...", "To be honest...", "The advantage is..."],
-        template: `Day13 录音模板（2分钟）
-- Actually, I use AI tools like ChatGPT and Doubao.
-- AI helps me practice English conversation.
-- To be honest, it's really useful for learning languages.
-
-扩展话题
-Q: Do you think AI will replace teachers?
-A: In my opinion, AI will support teachers, not replace them.`,
-        check: ["是否具体提到了某款AI工具？", "有无表达观点？", "≥2分钟？"],
-        video: "BBC 6 Minute English: Artificial Intelligence",
-        videoUrl: null,
-        shadowing: "BBC AI话题跟读",
-        listening: "VOA：AI in Daily Life"
-      },
-      {
-        title: '周总结',
-        task: '录音3分钟总结本周',
-        phrases: ["This week I focused on...", "The most useful phrase was...", "I still struggle with...", "Next week I will..."],
-        template: `Day14 录音模板（3分钟）
-- This week I focused on improving my reaction speed.
-- The most useful phrase was "To be honest" and "In my opinion" — I use them all the time now.
-- I still struggle with speaking smoothly.
-- Next week I will start learning business English.
-
-练习方法：用Today's Mastery List，随机选一个万能表达造句。`,
-        check: ["是否说满3分钟？", "是否总结本周学到的万能表达？", "有无下周目标和自省？"],
-        video: "VOA：How to Improve English Speaking",
-        videoUrl: null,
-        shadowing: "本周万能表达综合练习",
-        listening: "本周所有听力材料回放"
-      }
+      { title: '大学生活', task: '录音2分钟，使用万能表达', phrases: ['It depends on...', 'Actually...', 'To be honest...'], template: 'Day8 模板：使用 It depends / Actually / To be honest 来回答问题。例如：Actually, university life is quite busy. To be honest, I didn\'t expect it.', check: ['使用2个万能表达了？', '≥2分钟？'], video: 'TV Series: University', listening: 'BBC Student Life' },
+      { title: '实习经历', task: '录音2分钟，使用万能表达', phrases: ['In my opinion...', "That's a good question.", 'From my perspective...'], template: 'Day9 模板：In my opinion, internship is very important. That\'s a good question. Actually, I haven\'t had one yet.', check: ['使用了In my opinion？', '≥2分钟？'], video: 'Office Scenes', listening: 'BBC Internships' },
+      { title: '最喜欢的App', task: '录音2分钟，使用万能表达', phrases: ['I think...', 'The reason is...', 'Personally...'], template: 'Personally, my favorite app is Douyin. I think it\'s very entertaining. The reason is the content is short and fun.', check: ['用了Personally/I think？', '解释了原因？'], video: "Rachel's English: Technology", listening: 'BBC Social Media' },
+      { title: '难忘经历', task: '录音2分钟，使用万能表达', phrases: ['I remember...', 'It was unforgettable...', 'Actually...'], template: 'Actually, I have many unforgettable experiences. I remember when I first entered university. What struck me most was the freedom.', check: ['用了过去时？', '有具体细节？'], video: 'Storytelling Scenes', listening: 'VOA Storytelling' },
+      { title: '跨境电商', task: '录音2分钟，练习商务场景', phrases: ['Cross-border e-commerce is...', 'Platforms like...', 'In my opinion...'], template: 'In my opinion, cross-border e-commerce is the future. Platforms like AliExpress connect buyers worldwide.', check: ['使用2个专业词？', '≥2分钟？'], video: 'BBC E-commerce', listening: 'VOA E-commerce' },
+      { title: 'AI工具', task: '录音2分钟，讨论AI', phrases: ['I use AI tools like...', 'AI helps me...', 'To be honest...'], template: 'Actually, I use AI tools like ChatGPT. AI helps me practice English. To be honest, it\'s really useful.', check: ['提到具体AI工具？', '有观点表达？'], video: 'BBC AI', listening: 'VOA AI in Daily Life' },
+      { title: '周总结', task: '录音3分钟总结本周', phrases: ['This week I focused on...', 'I still struggle with...', 'Next week I will...'], template: 'This week I focused on improving reaction speed. I still struggle with speaking smoothly. Next week I will learn business English.', check: ['≥3分钟？', '总结万能表达？', '有下周目标？'], video: 'VOA How to Improve Speaking', listening: '本周回顾' }
     ],
-    test: {
-      questions: [
-        "请连续说2分钟，至少使用3个万能表达",
-        "请翻译：'说实话，我觉得跨境电商很有趣。'",
-        "请用It depends造句",
-        "请用In my opinion介绍一款你喜欢的App",
-        "请用From my perspective说说AI的好处"
-      ]
-    }
+    test: ['请连续说2分钟使用3个万能表达', '请用It depends造句', '请用In my opinion介绍一款App', '请说说AI的好处']
   },
-
   W3: {
-    theme: '商务英语入门',
+    theme: '第三周 · 商务英语入门',
     days: [
-      {
-        title: '商务自我介绍',
-        task: '录音3分钟商务自我介绍',
-        phrases: [
-          "I'm a junior majoring in International Trade.",
-          "I have experience in...",
-          "I'm responsible for...",
-          "I'm proficient in...",
-          "I look forward to..."
-        ],
-        template: `Good morning. My name is [英文名]. I'm a junior majoring in International Trade at [学校名]. I have some experience in cross-border e-commerce through my coursework. I'm proficient in English and Chinese. I'm responsible for helping my team with market research. I look forward to working with you. Thank you.`,
-        check: ["是否说了姓名、学校、专业？", "有没有用到商务用语？", "是否≥3分钟？", "发音是否清楚？"],
-        video: "Rachel's English: Business Introductions",
-        videoUrl: null,
-        shadowing: "Rachel's English 商务自我介绍跟读",
-        listening: "BBC Business English: Introducing Yourself"
-      },
-      {
-        title: '公司介绍',
-        task: '录音3分钟模拟公司介绍',
-        phrases: [
-          "Our company specializes in...",
-          "We were founded in...",
-          "We are based in...",
-          "We have [number] employees.",
-          "Our main clients are..."
-        ],
-        template: `Our company, [公司名], specializes in [产品/服务]. We were founded in 2015. We are based in [城市]. We have about 200 employees. Our main clients are from Europe and Southeast Asia. We are known for our high quality products and fast delivery.`,
-        check: ["是否模拟了一个完整的公司介绍？", "是否包括成立时间、地点、业务？"],
-        video: "BBC Business English: Company Profile",
-        videoUrl: null,
-        shadowing: "BBC 公司介绍跟读",
-        listening: "VOA：Company Presentations"
-      },
-      {
-        title: '产品介绍',
-        task: '录音3分钟产品介绍',
-        phrases: [
-          "Our main products include...",
-          "This product is designed for...",
-          "The key features are...",
-          "It's made of...",
-          "Compared to competitors, our product..."
-        ],
-        template: `Our main products include Bluetooth speakers and wireless earphones. This product is designed for young people who love music. The key features are long battery life and high sound quality. It's made of eco-friendly materials. Compared to competitors, our product is more affordable and stylish.`,
-        check: ["是否介绍了产品的主要特性？", "有没有用到的形容词（high quality, affordable 等）？"],
-        video: "Rachel's English: Product Description",
-        videoUrl: null,
-        shadowing: "Rachel's English 产品描述跟读",
-        listening: "BBC Business English: Product Presentation"
-      },
-      {
-        title: '客户需求',
-        task: '录音3分钟询问客户需求',
-        phrases: [
-          "Could you tell me your requirements?",
-          "May I ask what kind of products you are looking for?",
-          "Do you have any specific requirements?",
-          "What is your target market?",
-          "How much quantity do you need?"
-        ],
-        template: `A: Could you tell me your requirements?
-B: We're looking for high-quality Bluetooth speakers.
-A: Do you have any specific requirements?
-B: Yes, we need speakers with waterproof features.
-A: What is your target market?
-B: We sell to North America.
-A: How much quantity do you need?
-B: About 1000 units.`,
-        check: ["是否模拟了完整的询盘对话？", "是否用了礼貌的商务用语？"],
-        video: "Learn English with TV Series: Business Meetings",
-        videoUrl: null,
-        shadowing: "商务会议场景跟读",
-        listening: "BBC Business English: Customer Inquiries"
-      },
-      {
-        title: '报价',
-        task: '录音3分钟报价场景',
-        phrases: [
-          "The price depends on the quantity.",
-          "Our FOB price is...",
-          "The unit price is...",
-          "We offer a discount for bulk orders.",
-          "The price includes..."
-        ],
-        template: `A: What's your price for this item?
-B: The FOB price is $15 per unit.
-A: That's a bit expensive. Can you give a discount?
-B: The price depends on the quantity. If you order more than 500 units, we can offer a 10% discount.
-A: OK, how about 1000 units?
-B: For 1000 units, the unit price would be $13.`,
-        check: ["是否使用了FOB、unit price等商务术语？", "有讨价还价的来回？", "发音清楚？"],
-        video: "BBC Business English: Negotiating Price",
-        videoUrl: null,
-        shadowing: "BBC 报价场景跟读",
-        listening: "VOA：Business Negotiation"
-      },
-      {
-        title: 'MOQ（最小起订量）',
-        task: '录音3分钟MOQ场景',
-        phrases: [
-          "Our MOQ is 100 pieces per style.",
-          "For this product, the MOQ is...",
-          "Is it possible to start with a smaller order?",
-          "We can offer a trial order of...",
-          "The MOQ depends on..."
-        ],
-        template: `A: What's your MOQ?
-B: Our MOQ is 100 pieces per style.
-A: Is it possible to start with a smaller order?
-B: Actually, we can offer a trial order of 50 pieces for new clients.
-A: That sounds good. Can we mix colors?
-B: Yes, you can split the MOQ across 2-3 colors.`,
-        check: ["是否用了MOQ术语？", "是否有negotiation？", "≥3分钟？"],
-        video: "Rachel's English: Numbers and Quantities",
-        videoUrl: null,
-        shadowing: "Rachel's English 数字表达跟读",
-        listening: "BBC Business English: MOQ Discussion"
-      },
-      {
-        title: '样品',
-        task: '录音3分钟样品场景',
-        phrases: [
-          "We can provide samples.",
-          "Samples are free, but the buyer pays for shipping.",
-          "How long does sample preparation take?",
-          "We will arrange the sample.",
-          "After sample approval, we will start mass production."
-        ],
-        template: `A: Can you send us a sample?
-B: Yes, we can provide samples.
-A: Is it free?
-B: Samples are free, but the buyer pays for shipping.
-A: How long does sample preparation take?
-B: About 5-7 working days.
-A: After sample approval, how long for mass production?
-B: Around 30 days after we receive the deposit.`,
-        check: ["是否覆盖了样品流程？", "是否用了shipping/production等术语？"],
-        video: "BBC Business English: Sample Management",
-        videoUrl: null,
-        shadowing: "BBC 样品管理跟读",
-        listening: "VOA：Export Procedures"
-      }
+      { title: '商务自我介绍', task: '录音3分钟商务自我介绍', phrases: ["I'm a junior majoring in...", 'I have experience in...', 'I look forward to...'], template: 'Good morning. I\'m a junior majoring in [专业]. I have experience in [领域]. I look forward to working with you.', check: ['说了姓名、学校、专业？', '用了商务用语？', '≥3分钟？'], video: "Rachel's English: Business", listening: 'BBC Business English' },
+      { title: '公司介绍', task: '录音3分钟公司介绍', phrases: ['Our company specializes in...', 'We were founded in...', 'Our main clients are...'], template: 'Our company specializes in [产品]. We were founded in 2015. We have 200 employees. Our main clients are from Europe.', check: ['模拟了完整公司介绍？', '包括时间、地点、业务？'], video: 'BBC Company Profile', listening: 'VOA Company Presentations' },
+      { title: '产品介绍', task: '录音3分钟产品介绍', phrases: ['Our main products include...', 'The key features are...', "It's made of..."], template: 'Our main products include Bluetooth speakers. The key features are long battery life and high sound quality.', check: ['介绍了产品特征？', '用了形容词？'], video: "Rachel's English: Product", listening: 'BBC Product Presentation' },
+      { title: '客户需求', task: '录音3分钟询问需求', phrases: ['Could you tell me...', 'Do you have any requirements?', 'What is your target market?'], template: '模拟对话：A: Could you tell me your requirements? B: We\'re looking for Bluetooth speakers.', check: ['模拟了询盘对话？', '用了礼貌用语？'], video: 'Business Meetings Scenes', listening: 'BBC Customer Inquiries' },
+      { title: '报价', task: '录音3分钟报价场景', phrases: ['The price depends on quantity.', 'Our FOB price is...', 'We offer a discount for bulk orders.'], template: 'A: What\'s your price? B: FOB $15/unit. A: Too expensive. B: For 500+ units, 10% discount.', check: ['用了FOB等术语？', '有讨价还价？'], video: 'BBC Negotiating Price', listening: 'VOA Negotiation' },
+      { title: 'MOQ', task: '录音3分钟MOQ场景', phrases: ['Our MOQ is...', 'Is it possible to...?', 'We can offer a trial order of...'], template: 'A: What\'s your MOQ? B: 100 pieces per style. A: Can we start smaller? B: We offer 50 for new clients.', check: ['用了MOQ术语？', '有谈判？'], video: "Rachel's English: Numbers", listening: 'BBC MOQ Discussion' },
+      { title: '样品', task: '录音3分钟样品场景', phrases: ['We can provide samples.', 'Samples are free but...', 'After sample approval...'], template: 'A: Can you send a sample? B: Yes, free but buyer pays shipping. A: How long? B: 5-7 working days.', check: ['覆盖了样品流程？', '用了shipping/production术语？'], video: 'BBC Sample Management', listening: 'VOA Export Procedures' }
     ],
-    test: {
-      questions: [
-        "请用英语做一个完整的商务自我介绍",
-        "请翻译：'Our MOQ is 100 pieces per style.'",
-        "模拟报价场景：客户问价，你报价并谈折扣",
-        "请用FOB造句",
-        "用英语描述你们公司的产品（虚拟公司）"
-      ]
-    }
+    test: ['做完整商务自我介绍', '翻译："Our MOQ is 100 pieces per style."', '模拟报价和折扣谈判', '用FOB造句']
   },
-
   W4: {
-    theme: '模拟真实外贸交流',
+    theme: '第四周 · 真实外贸模拟',
     days: [
-      {
-        title: '自我介绍+产品介绍',
-        task: '录音5分钟完整开场白',
-        phrases: ["Let me introduce myself...", "Our company specializes in...", "Let me show you our product line."],
-        template: `Day22 录音模板（5分钟）
-Combined: Self-intro + Company intro + Product intro in one go.
-[自我介绍] → [公司介绍] → [产品介绍]
-
-练习方法：将Day15、16、17的内容串联起来。`,
-        check: ["是否流畅串联三个部分？", "是否≥5分钟？", "是否有自信的语气？"],
-        video: "BBC 商务英语综合",
-        videoUrl: null,
-        shadowing: "BBC 商务综合场景跟读",
-        listening: "BBC Business English: Full Presentation"
-      },
-      {
-        title: '客户询价',
-        task: '录音5分钟询价场景',
-        phrases: ["Could you give me a quote?", "What's the best price?", "We're interested in..."],
-        template: `Day23 录音模板（5分钟）
-客户：询问产品、型号、价格、MOQ
-你要：回答、询问数量、了解市场需求
-
-练习方法：自己扮演两个角色，交替说。`,
-        check: ["是否同时扮演了客户和业务员？", "关键信息是否齐全？"],
-        video: "BBC 询盘场景",
-        videoUrl: null,
-        shadowing: "BBC 询盘对话跟读",
-        listening: "VOA：International Trade Inquiries"
-      },
-      {
-        title: '客户砍价',
-        task: '录音5分钟砍价场景',
-        phrases: ["The price is firm.", "I can give you a special discount.", "Let me check with my manager."],
-        template: `Day24 录音模板（5分钟）
-客户：太贵了，别家便宜
-你要：说明品质优势、提供适当折扣、强调服务
-
-练习方法：用不同的语气说同样的内容——坚定的、温和的、专业的。`,
-        check: ["是否用了3种不同的应对策略？", "有没有合理的让步？"],
-        video: "BBC 谈判场景",
-        videoUrl: null,
-        shadowing: "BBC 价格谈判跟读",
-        listening: "VOA：Business Negotiation Techniques"
-      },
-      {
-        title: '客户投诉',
-        task: '录音5分钟处理投诉场景',
-        phrases: ["I'm sorry to hear that.", "Let me check immediately.", "We will solve this problem.", "We will send a replacement."],
-        template: `Day25 录音模板（5分钟）
-客户：质量有问题，延迟发货
-你要：道歉、核实、提出解决方案
-
-练习方法：先练习道歉，再练习解决方案。`,
-        check: ["是否先道歉再解决问题？", "道歉是否真诚？（用词丰富）"],
-        video: "BBC 客户服务",
-        videoUrl: null,
-        shadowing: "BBC 客户服务场景跟读",
-        listening: "VOA：Customer Service English"
-      },
-      {
-        title: '工厂介绍',
-        task: '录音5分钟工厂介绍',
-        phrases: ["Our factory is located in...", "We have advanced production lines.", "Our factory covers... square meters."],
-        template: `Day26 录音模板（5分钟）
-内容：工厂位置、面积、生产线、工人数、质检流程、生产能力
-
-练习方法：讲给虚拟客户听。`,
-        check: ["是否包括工厂核心信息？", "是否用数字来增强说服力？"],
-        video: "Rachel's English: Describing Processes",
-        videoUrl: null,
-        shadowing: "Rachel's English 流程描述跟读",
-        listening: "BBC Business English: Factory Tour"
-      },
-      {
-        title: '包装与发货',
-        task: '录音5分钟包装发货场景',
-        phrases: ["The packaging is...", "Each carton contains...", "The shipping time is...", "We ship by sea/air."],
-        template: `Day27 录音模板（5分钟）
-内容：包装方式、装箱数量、运输方式、交货时间
-产品：蓝牙耳机
-包装：每箱100个，外箱有唛头
-运输：海运30天/空运5-7天
-
-扩展：If you need special packaging, we can customize it.`,
-        check: ["是否覆盖了包装和运输两个主题？", "时间数字是否准确？"],
-        video: "BBC 物流场景",
-        videoUrl: null,
-        shadowing: "BBC 外贸流程跟读",
-        listening: "VOA：Shipping and Logistics"
-      },
-      {
-        title: '跨境电商项目介绍',
-        task: '录音5分钟项目介绍',
-        phrases: ["Our project aims to...", "We plan to enter... market.", "The budget is...", "Our expected revenue is..."],
-        template: `Day28 录音模板（5分钟）
-项目：跨境蓝牙耳机品牌出海
-目标市场：东南亚
-预算：$50,000
-预期收入：3个月后$15,000/月
-营销渠道：TikTok Shop + Shopee
-
-练习方法：像在团队会议上做报告一样说。`,
-        check: ["是否有具体的数据支撑？", "是否模拟了正式汇报的感觉？"],
-        video: "BBC 商业演讲",
-        videoUrl: null,
-        shadowing: "BBC 商业演讲跟读",
-        listening: "VOA：E-commerce Strategy"
-      },
-      {
-        title: '英文面试',
-        task: '录音5分钟模拟面试',
-        phrases: ["I'm passionate about...", "My strength is...", "I want to improve...", "My career goal is..."],
-        template: `Day29 录音模板（5分钟）
-
-Q1: Tell me about yourself.
-A: I'm a junior majoring in International Trade at [学校].
-
-Q2: Why do you want to work in foreign trade?
-A: I'm passionate about connecting China with the world.
-
-Q3: What's your greatest strength?
-A: My strength is communication. I'm good at talking to people.
-
-Q4: What's your weakness?
-A: I want to improve my English business vocabulary.
-
-Q5: Where do you see yourself in 5 years?
-A: My career goal is to become an experienced foreign trade manager.
-
-练习方法：先自己问自己答，然后不看稿子说。`,
-        check: ["是否回答流畅？", "是否用了商务语气？", "是否准备了3个常见问题？"],
-        video: "BBC 英文面试",
-        videoUrl: null,
-        shadowing: "BBC 面试对话跟读",
-        listening: "VOA：Job Interview Tips"
-      },
-      {
-        title: '终极测试',
-        task: '连续表达10分钟：Who am I and what do I want?',
-        phrases: ["I am...", "I want to...", "My dream is...", "To achieve this, I plan to..."],
-        template: `Day30 终极测试（10分钟）
-
-Part 1: 自我介绍（2分钟）
-Name, university, major, hometown, hobbies
-
-Part 2: 英语学习经历（2分钟）
-How I learned, challenges, progress
-
-Part 3: 专业相关（2分钟）
-Why international trade, favorite courses, internship plans
-
-Part 4: 未来规划（2分钟）
-Career goal: foreign trade / cross-border e-commerce
-
-Part 5: 个人理想（2分钟）
-I want to... because...
-
-练习方法：直接开录，不停顿，忘词就换个说法。完美不完美不重要，重要的是连续说10分钟。`,
-        check: [
-          "是否连续说了10分钟（允许短暂思考）？",
-          "是否覆盖了至少4个部分？",
-          "是否有自信？",
-          "词汇量是否比Day1明显丰富？",
-          "有没有使用3个以上万能表达？",
-          "商务英语部分是否准确？"
-        ],
-        video: "TED Talks: How to Speak So People Want to Listen",
-        videoUrl: null,
-        shadowing: "TED演讲片段跟读",
-        listening: "TED：The Power of Vulnerability"
-      }
+      { title: '自我介绍+产品', task: '录音5分钟完整开场白', phrases: ['Let me introduce...', 'Our company...', 'Let me show you...'], template: 'Day22：将Day15-17串联成5分钟完整介绍。自我介绍 → 公司介绍 → 产品介绍。', check: ['流利串联三个部分？', '≥5分钟？', '有自信的语气？'], video: 'BBC Business Compilation', listening: 'BBC Full Presentation' },
+      { title: '客户询价', task: '录音5分钟询价场景', phrases: ['Could you give me a quote?', "What's the best price?", "We're interested in..."], template: 'Day23：扮演客户和业务员两个角色。客户问产品、价格、MOQ。业务员回答并了解需求。', check: ['同时扮演两个角色？', '信息齐全？'], video: 'BBC Inquiry Scene', listening: 'VOA Trade Inquiries' },
+      { title: '客户砍价', task: '录音5分钟砍价场景', phrases: ['The price is firm.', 'I can give you a discount.', 'Let me check with my manager.'] , template: 'Day24：客户说太贵→你说明品质→提供折扣→强调服务。用不同语气练习。', check: ['用了3种应对策略？', '有合理让步？'], video: 'BBC Negotiation', listening: 'VOA Negotiation Techniques' },
+      { title: '客户投诉', task: '录音5分钟处理投诉', phrases: ["I'm sorry to hear that.", 'Let me check.', 'We will solve this.'], template: 'Day25：客户说质量有问题→先道歉→核实→提出解决方案（补发或退款）。', check: ['道歉够真诚？', '有解决方案？'], video: 'BBC Customer Service', listening: 'VOA Customer Service' },
+      { title: '工厂介绍', task: '录音5分钟工厂介绍', phrases: ['Our factory is located in...', 'We have advanced...', 'Our factory covers...'], template: 'Day26：工厂位置、面积、生产线、工人数、质检、产能。用数字增强说服力。', check: ['包含核心信息？', '用了数字？'], video: "Rachel's English: Processes", listening: 'BBC Factory Tour' },
+      { title: '包装与发货', task: '录音5分钟包装发货', phrases: ['The packaging is...', 'Each carton contains...', 'We ship by sea/air.'], template: 'Day27：包装方式、装箱数量、运输方式、交货时间。例如：Each carton contains 100 units. Shipping: 30 days by sea.', check: ['覆盖包装和运输？', '时间数字准确？'], video: 'BBC Logistics', listening: 'VOA Shipping' },
+      { title: '跨境电商项目', task: '录音5分钟项目介绍', phrases: ['Our project aims to...', 'The budget is...', 'Our expected revenue is...'], template: 'Day28：模拟项目汇报。目标市场东南亚，预算$50,000，预期3个月后月入$15,000。', check: ['有具体数据？', '模拟了正式汇报？'], video: 'BBC Business Presentation', listening: 'VOA E-commerce Strategy' },
+      { title: '英文面试', task: '录音5分钟模拟面试', phrases: ["I'm passionate about...", 'My strength is...', 'My career goal is...'], template: 'Day29：自我评价→职业目标→优缺点→5年规划。先问自己再不看稿回答。', check: ['回答流畅？', '用了商务语气？'], video: 'BBC Interview', listening: 'VOA Job Interview' },
+      { title: '终极测试', task: '连续表达10分钟', phrases: ['I am...', 'I want to...', 'My dream is...', 'To achieve this...'], template: 'Day30：Part1自我介绍2min→Part2英语学习经历2min→Part3专业相关2min→Part4未来规划2min→Part5个人理想2min', check: ['连续10分钟？', '覆盖4个部分？', '有自信？', '比Day1进步明显？'], video: 'TED: How to Speak', listening: 'TED Talks' }
     ],
-    test: {
-      questions: [
-        "连续说10分钟（终极测试）",
-        "模拟一个完整的商务谈判（客户询价→报价→砍价→成交）",
-        "介绍你的虚拟公司产品并说服客户下单",
-        "处理一个客户投诉（质量问题）",
-        "写一份30天学习总结（英文）"
-      ]
-    }
+    test: ['连续说10分钟终极测试', '模拟完整商务谈判（询价→报价→砍价→成交）', '处理客户投诉', '写30天学习总结（英文）']
   }
 };
 
-// ========== STATE ==========
-let state = {
-  checkedDays: {},     // { '1': true, '2': false, ... }
-  recordings: {},      // { '1': [{ blob, url, duration, timestamp }], ... }
-  currentDay: 1,
-  currentPage: 'today',
-  streak: 0
-};
+// ========== 状态管理 ==========
+let state = { checkedDays: {}, recordings: {}, currentDay: 1, streak: 0 };
 
 function loadState() {
   try {
-    const s = localStorage.getItem('enTrackerState');
+    const s = localStorage.getItem('trackerState');
     if (s) {
-      const parsed = JSON.parse(s);
-      state.checkedDays = parsed.checkedDays || {};
-      state.recordings = parsed.recordings || {};
-      state.streak = parsed.streak || 0;
-      state.currentDay = parsed.currentDay || computeToday();
+      const p = JSON.parse(s);
+      state.checkedDays = p.checkedDays || {};
+      state.recordings = p.recordings || {};
+      state.streak = p.streak || 0;
+      state.currentDay = p.currentDay || computeToday();
     }
   } catch(e) {}
 }
 
 function saveState() {
-  localStorage.setItem('enTrackerState', JSON.stringify({
+  localStorage.setItem('trackerState', JSON.stringify({
     checkedDays: state.checkedDays,
     recordings: state.recordings,
     streak: state.streak,
@@ -1133,44 +553,16 @@ function computeToday() {
   return Math.min(30, Math.max(1, diff + 1));
 }
 
-function getWeek(dayNum) {
-  if (dayNum >= 1 && dayNum <= 7) return 'W1';
-  if (dayNum >= 8 && dayNum <= 14) return 'W2';
-  if (dayNum >= 15 && dayNum <= 21) return 'W3';
-  if (dayNum >= 22 && dayNum <= 30) return 'W4';
-  return 'W1';
-}
+function getWeek(day) { return day <= 7 ? 'W1' : day <= 14 ? 'W2' : day <= 21 ? 'W3' : 'W4'; }
+function getIdx(day) { return ((day-1) % 7); }
+function getData(day) { return DATA[getWeek(day)].days[getIdx(day)]; }
 
-function getDayIndex(dayNum) {
-  if (dayNum >= 1 && dayNum <= 7) return dayNum - 1;
-  if (dayNum >= 8 && dayNum <= 14) return dayNum - 8;
-  if (dayNum >= 15 && dayNum <= 21) return dayNum - 15;
-  if (dayNum >= 22 && dayNum <= 30) return dayNum - 22;
-  return 0;
-}
-
-function getDayData(dayNum) {
-  const week = getWeek(dayNum);
-  const idx = getDayIndex(dayNum);
-  return DATA[week].days[idx];
-}
-
-function getWeekData(dayNum) {
-  return DATA[getWeek(dayNum)];
-}
-
-// ========== RENDER ==========
-function renderAll() {
-  renderStats();
-  renderToday();
-  renderWeekList();
-  renderContent();
-  renderRecordings();
-}
+// ========== 渲染 ==========
+function renderAll() { renderStats(); renderToday(); renderWeekList(); renderContent(); renderRecordings(); }
 
 function renderStats() {
   const total = 30;
-  const done = Object.keys(state.checkedDays).filter(d => state.checkedDays[d]).length;
+  const done = Object.values(state.checkedDays).filter(Boolean).length;
   document.getElementById('statDone').textContent = done;
   document.getElementById('statTotal').textContent = total;
   document.getElementById('statRate').textContent = total > 0 ? Math.round(done/total*100) + '%' : '0%';
@@ -1178,353 +570,248 @@ function renderStats() {
 
 function renderToday() {
   const day = state.currentDay;
-  const data = getDayData(day);
+  const data = getData(day);
   const week = getWeek(day);
-  const weekNum = {W1:1,W2:2,W3:3,W4:4}[week];
-  const weekDay = getDayIndex(day) + 1;
+  const wn = {W1:1,W2:2,W3:3,W4:4}[week];
   
-  document.getElementById('todaySubtitle').textContent = `第${day}天 · 第${weekNum}周`;
+  document.getElementById('todaySubtitle').textContent = `第${day}天 · 第${wn}周`;
   document.getElementById('todayDayTag').textContent = `Day${day}`;
   document.getElementById('streakBadge').textContent = `🔥 连续 ${state.streak} 天`;
 
-  const container = document.getElementById('todayTasks');
-  let tasks = '';
-  
-  // 主题任务
-  tasks += renderTaskCard({
-    id: 'main',
-    title: data.title,
-    desc: data.task,
-    extra: data.phrases ? `<strong>今日高频表达：</strong><br>${data.phrases.map(p => '• ' + p).join('<br>')}` : '',
-    meta: { time: '输出任务' },
-    checked: state.checkedDays[day]
+  const c = document.getElementById('todayTasks');
+  let html = '';
+
+  html += tCard({
+    id:'main', title: data.title, desc: data.task,
+    extra: data.phrases ? '<strong>✨ 今日高频表达</strong><br>'+data.phrases.map(p=>'• '+p).join('<br>') : '',
+    meta: { time: '输出任务' }, checked:state.checkedDays[day]
+  });
+  html += tCard({
+    id:'shadowing', title:'🎧 跟读', desc: data.video || '推荐材料：BBC / Rachel\'s English',
+    meta: { time:'30分钟', type:'跟读' }, checked:state.checkedDays[day+'-shadowing']
+  });
+  html += tCard({
+    id:'listening', title:'👂 听力输入', desc: data.listening || '推荐：VOA / BBC',
+    meta: { time:'20分钟' }, checked:state.checkedDays[day+'-listening']
   });
 
-  // 跟读
-  tasks += renderTaskCard({
-    id: 'shadowing',
-    title: '🎧 跟读',
-    desc: data.shadowing,
-    extra: data.videoUrl ? `<a href="${data.videoUrl}" target="_blank">▶ ${data.video}</a>` : data.video,
-    meta: { time: '30分钟', type: 'BBC / Rachel\'s English' },
-    checked: state.checkedDays[`${day}-shadowing`]
-  });
-
-  // 听力
-  tasks += renderTaskCard({
-    id: 'listening',
-    title: '👂 听力输入',
-    desc: data.listening,
-    meta: { time: '20分钟' },
-    checked: state.checkedDays[`${day}-listening`]
-  });
-
-  // 录音
-  let recHtml = '';
   const dayRecs = state.recordings[day] || [];
-  recHtml += renderTaskCard({
-    id: 'recording',
-    title: '🎤 录音输出',
-    desc: `${data.task}（目标：${data.check ? data.check[0] : ''}）`,
-    meta: { time: '20分钟' },
-    extra: dayRecs.length > 0 ? `<span style="color:var(--green)">✅ 已录 ${dayRecs.length} 条</span>` : '<span style="color:var(--text-dim)">尚未录音</span>',
-    checked: dayRecs.length > 0,
-    showRecordBtn: true
+  const recExtra = dayRecs.length > 0 ? '<span style="color:var(--green)">✅ 已录 '+dayRecs.length+' 条</span>' : '<span style="color:var(--text-dim)">尚未录音</span>';
+  html += tCard({
+    id:'recording', title:'🎤 录音输出', desc: data.task,
+    extra: recExtra, meta: { time:'20分钟' },
+    checked: dayRecs.length > 0, record: true
+  });
+  html += tCard({
+    id:'review', title:'🔍 复盘总结', desc: '• 今天我学会了什么？\n• 哪里说得不流畅？\n• 明天要改进什么？',
+    meta: { time:'10分钟' }, checked:state.checkedDays[day+'-review']
   });
 
-  // 复盘
-  tasks += renderTaskCard({
-    id: 'review',
-    title: '🔍 复盘总结',
-    desc: '• 今天我学会了什么？\n• 哪个词/句子说得不流畅？\n• 明天我要重点改进什么？',
-    meta: { time: '10分钟' },
-    checked: state.checkedDays[`${day}-review`]
-  });
+  c.innerHTML = html;
 
-  container.innerHTML = tasks + recHtml;
-  
-  // 绑定录音按钮
   document.querySelectorAll('.record-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
+    btn.onclick = function(e) {
       e.stopPropagation();
       this.classList.toggle('recording');
-      if (this.classList.contains('recording')) {
-        startRecording(this, day);
-      } else {
-        stopRecording(this, day);
-      }
-    });
+      this.classList.contains('recording') ? startRec(this, day) : stopRec(this, day);
+    };
   });
 }
 
-function renderTaskCard(data) {
-  const checked = data.checked ? 'completed' : '';
-  const checkMark = data.checked ? '✓' : '';
-  let metaHtml = '';
-  if (data.meta) {
-    metaHtml = '<div class="task-meta">' + Object.values(data.meta).filter(Boolean).map(v => `<span>${v}</span>`).join('') + '</div>';
-  }
-  let recordBtn = '';
-  if (data.showRecordBtn) {
-    recordBtn = '<button class="record-btn">🎤 开始录音</button><div class="recording-bar"></div>';
-  }
-  return `
-    <div class="task-card ${checked}" data-task-id="${data.id}">
-      <div class="task-top">
-        <div class="check">${checkMark}</div>
-        <div class="task-body">
-          <div class="task-title">${data.title}</div>
-          <div class="task-desc">${data.desc}</div>
-          ${data.extra ? `<div class="task-extra">${data.extra}</div>` : ''}
-          ${metaHtml}
-          ${recordBtn}
-        </div>
-      </div>
-    </div>
-  `;
+function tCard(d) {
+  const cls = d.checked ? 'completed' : '';
+  const ck = d.checked ? '✓' : '';
+  let meta = '';
+  if (d.meta) meta = '<div class="task-meta">'+Object.values(d.meta).filter(Boolean).map(v=>'<span>'+v+'</span>').join('')+'</div>';
+  let record = '';
+  if (d.record) record = '<button class="record-btn">🎤 开始录音</button><div class="recording-bar"></div>';
+  return '<div class="task-card '+cls+'" data-id="'+d.id+'"><div class="task-top"><div class="check">'+ck+'</div><div class="task-body"><div class="task-title">'+d.title+'</div><div class="task-desc">'+d.desc+'</div>'+(d.extra?'<div class="task-extra">'+d.extra+'</div>':'')+meta+record+'</div></div></div>';
 }
 
 function renderWeekList() {
-  const container = document.getElementById('weekList');
-  let html = '';
+  const c = document.getElementById('weekList');
   const weeks = [
-    { key: 'W1', num: 1, label: '敢开口·建立输出习惯', start: 1, end: 7 },
-    { key: 'W2', num: 2, label: '建立英语反应能力', start: 8, end: 14 },
-    { key: 'W3', num: 3, label: '商务英语入门', start: 15, end: 21 },
-    { key: 'W4', num: 4, label: '模拟真实外贸交流', start: 22, end: 30 }
+    {k:'W1',n:1,l:'第一周 · 建立习惯',s:1,e:7},
+    {k:'W2',n:2,l:'第二周 · 提升反应速度',s:8,e:14},
+    {k:'W3',n:3,l:'第三周 · 商务英语入门',s:15,e:21},
+    {k:'W4',n:4,l:'第四周 · 真实外贸模拟',s:22,e:30}
   ];
-
+  let html = '';
   weeks.forEach(w => {
-    const isTodayWeek = state.currentDay >= w.start && state.currentDay <= w.end;
-    html += `<div class="week-block">`;
-    html += `<div class="week-header ${isTodayWeek ? 'open' : ''}" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">`;
-    html += `<span>第${w.num}周 · ${w.label}</span><span class="arrow">▼</span></div>`;
-    html += `<div class="week-body ${isTodayWeek ? 'open' : ''}">`;
-    
-    for (let d = w.start; d <= w.end; d++) {
-      const isDone = state.checkedDays[d];
+    const today = state.currentDay >= w.s && state.currentDay <= w.e;
+    html += '<div class="week-block"><div class="week-header '+(today?'open':'')+'" onclick="this.classList.toggle(\'open\');this.nextElementSibling.classList.toggle(\'open\')"><span>第'+w.n+'周 · '+w.l+'</span><span class="arrow">▼</span></div>';
+    html += '<div class="week-body '+(today?'open':'')+'">';
+    for (let d = w.s; d <= w.e; d++) {
+      const done = state.checkedDays[d];
       const isToday = d === state.currentDay;
-      const data = getDayData(d);
-      const cls = (isDone ? 'done ' : '') + (isToday ? 'today' : '');
-      html += `<div class="day-row ${cls}" onclick="goToDay(${d})">`;
-      html += `<div class="dcheck">${isDone ? '✓' : ''}</div>`;
-      html += `<div class="dnum">Day${d}</div>`;
-      html += `<div class="dtitle">${data.title}<span class="sub">${data.task}</span></div>`;
-      html += `<div class="dstatus">${isDone ? '✓已完成' : (isToday ? '今天' : '')}</div>`;
-      html += `</div>`;
+      const data = getData(d);
+      html += '<div class="day-row '+(done?'done ':'')+(isToday?'today':'')+'" onclick="goToDay('+d+')">';
+      html += '<div class="dcheck">'+(done?'✓':'')+'</div>';
+      html += '<div class="dnum">Day'+d+'</div>';
+      html += '<div class="dtitle">'+data.title+'<span class="sub">'+data.task+'</span></div>';
+      html += '<div class="dstatus">'+(done?'✓已完成':(isToday?'今天':''))+'</div></div>';
     }
-    
-    html += `</div></div>`;
+    html += '</div></div>';
   });
-
-  container.innerHTML = html;
+  c.innerHTML = html;
 }
 
 function renderContent() {
-  const container = document.getElementById('contentArea');
   const day = state.currentDay;
-  const data = getDayData(day);
-  const week = getWeek(day);
+  const data = getData(day);
+  const c = document.getElementById('contentArea');
+  let h = '';
 
-  let html = '';
-
-  // 周测试
-  const weekTest = getWeekData(day).test;
-  if (weekTest) {
-    html += `<div class="test-box"><h4>📝 本周测试题</h4>`;
-    weekTest.questions.forEach((q, i) => {
-      html += `<div class="q"><strong>Q${i+1}.</strong> ${q}</div>`;
-    });
-    html += `</div>`;
+  // Week test
+  const test = DATA[getWeek(day)].test;
+  if (test) {
+    h += '<div class="test-box"><h4>📝 本周测试</h4>';
+    test.forEach((q,i) => { h += '<div class="q"><strong>Q'+(i+1)+'.</strong> '+q+'</div>'; });
+    h += '</div>';
   }
 
-  // 录音模板
   if (data.template) {
-    html += `<div class="template-box"><h4>📋 每日录音模板</h4><p>${data.template}</p></div>`;
+    h += '<div class="template-box"><h4>📋 录音模板</h4><p>'+data.template+'</p></div>';
   }
-
-  // 口语检查标准
   if (data.check) {
-    html += `<div class="standard-box"><h4>✅ 口语检查标准</h4>`;
-    data.check.forEach(c => {
-      html += `<div class="item"><span class="dot"></span>${c}</div>`;
-    });
-    html += `</div>`;
+    h += '<div class="standard-box"><h4>✅ 检查标准</h4>';
+    data.check.forEach(c => { h += '<div class="item"><span class="dot"></span>'+c+'</div>'; });
+    h += '</div>';
   }
 
-  container.innerHTML = html || '<p style="padding:20px;color:var(--text-dim);font-size:13px;">暂无额外内容</p>';
+  c.innerHTML = h || '<p style="padding:20px;color:var(--text-dim);font-size:13px;">暂无额外内容</p>';
 }
 
 function renderRecordings() {
-  const container = document.getElementById('recordingList');
+  const c = document.getElementById('recordingList');
   let all = [];
   Object.keys(state.recordings).forEach(day => {
-    state.recordings[day].forEach((rec, idx) => {
-      all.push({ day: parseInt(day), idx, ...rec });
-    });
+    state.recordings[day].forEach((r,i) => { all.push({day:parseInt(day),idx:i,...r}); });
   });
-  
   if (all.length === 0) {
-    container.innerHTML = '<p style="padding:20px;color:var(--text-dim);font-size:13px;">还没有录音记录</p>';
+    c.innerHTML = '<p style="padding:20px;color:var(--text-dim);font-size:13px;">还没有录音记录</p>';
     return;
   }
-
   all.sort((a,b) => b.timestamp - a.timestamp);
-  let html = '';
-  all.forEach(rec => {
-    const date = new Date(rec.timestamp).toLocaleString('zh-CN', { month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' });
-    html += `<div class="rec-item">
-      <span>Day${rec.day} · ${Math.round(rec.duration)}s · ${date}</span>
-      <span>
-        <span class="play-btn" onclick="playRecording(${rec.day},${rec.idx})">▶</span>
-        <span class="del-btn" onclick="deleteRecording(${rec.day},${rec.idx})">🗑</span>
-      </span>
-    </div>`;
-  });
-  container.innerHTML = html;
+  c.innerHTML = all.map(r => {
+    const d = new Date(r.timestamp).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    return '<div class="rec-item"><span>Day'+r.day+' · '+Math.round(r.duration)+'s · '+d+'</span><span><span class="play-btn" onclick="playRec('+r.day+','+r.idx+')">▶</span><span class="del-btn" onclick="delRec('+r.day+','+r.idx+')">🗑</span></span></div>';
+  }).join('');
 }
 
-// ========== NAVIGATION ==========
+// ========== 导航 ==========
 document.querySelectorAll('.bottom-nav button').forEach(btn => {
-  btn.addEventListener('click', function() {
+  btn.onclick = function() {
     const page = this.dataset.page;
     document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
     this.classList.add('active');
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(`page-${page}`).classList.add('active');
+    document.getElementById('page-'+page).classList.add('active');
     state.currentPage = page;
     saveState();
-  });
+  };
 });
+document.getElementById('modalClose').onclick = () => document.getElementById('modal').classList.remove('show');
 
-document.getElementById('modalClose').addEventListener('click', () => {
-  document.getElementById('modal').classList.remove('show');
-});
-
-// ========== TASK CHECK ==========
+// ========== 打卡勾选 ==========
 document.addEventListener('click', function(e) {
   const check = e.target.closest('.task-card .check');
   if (!check) return;
   const card = e.target.closest('.task-card');
-  if (!card) return;
-  const taskId = card.dataset.taskId;
+  const id = card.dataset.id;
   const day = state.currentDay;
-  
-  let key;
-  if (taskId === 'main') key = String(day);
-  else key = `${day}-${taskId}`;
-  
+  const key = id === 'main' ? String(day) : day+'-'+id;
   state.checkedDays[key] = !state.checkedDays[key];
   card.classList.toggle('completed');
   check.textContent = state.checkedDays[key] ? '✓' : '';
+  
+  // Check if all tasks done for today
+  const allDone = state.checkedDays[day] && state.checkedDays[day+'-shadowing'] && 
+    state.checkedDays[day+'-listening'] && (state.recordings[day]||[]).length > 0 && 
+    state.checkedDays[day+'-review'];
+  
   updateStreak();
   saveState();
   renderStats();
   renderWeekList();
+  
+  if (allDone) {
+    document.getElementById('celebration').classList.add('show');
+    setTimeout(() => document.getElementById('celebration').classList.remove('show'), 2500);
+  }
 });
 
-// ========== STREAK ==========
 function updateStreak() {
-  let streak = 0;
-  for (let d = 1; d <= 30; d++) {
-    if (state.checkedDays[d]) streak++;
-    else break;
-  }
-  state.streak = streak;
+  let s = 0;
+  for (let d = 1; d <= 30; d++) { if (state.checkedDays[d]) s++; else break; }
+  state.streak = s;
 }
 
-// ========== RECORDING ==========
+// ========== 录音 ==========
 let mediaRecorder = null;
 let audioChunks = [];
-let recordingStartTime = 0;
+let recStartTime = 0;
 
-function startRecording(btn, day) {
+function startRec(btn, day) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    alert('您的浏览器不支持录音，请使用Chrome或Safari。');
+    alert('当前浏览器不支持录音，请使用Chrome或Safari访问HTTPS链接。');
     btn.classList.remove('recording');
     return;
   }
-  
   navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
     mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });
     audioChunks = [];
-    recordingStartTime = Date.now();
-    
+    recStartTime = Date.now();
     mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-    
     mediaRecorder.onstop = () => {
       stream.getTracks().forEach(t => t.stop());
       const blob = new Blob(audioChunks, { type: 'audio/webm' });
-      const duration = (Date.now() - recordingStartTime) / 1000;
-      
+      const duration = (Date.now() - recStartTime) / 1000;
       if (!state.recordings[day]) state.recordings[day] = [];
       const idx = state.recordings[day].length;
-      state.recordings[day].push({
-        idx,
-        blobUrl: URL.createObjectURL(blob),
-        duration,
-        timestamp: Date.now()
-      });
-      
-      // Save blob via data URL
+      state.recordings[day].push({ idx, blobUrl: URL.createObjectURL(blob), duration, timestamp: Date.now() });
       const reader = new FileReader();
       reader.onload = function() {
         state.recordings[day][idx].dataUrl = reader.result;
-        delete state.recordings[day][idx].blobUrl; // clean up
+        delete state.recordings[day][idx].blobUrl;
         saveState();
         renderToday();
         renderRecordings();
       };
       reader.readAsDataURL(blob);
-      
       btn.classList.remove('recording');
       btn.textContent = '🎤 开始录音';
       btn.nextElementSibling.classList.remove('active');
       btn.nextElementSibling.style.width = '0%';
     };
-    
     mediaRecorder.start();
     btn.textContent = '⏹ 停止录音';
     btn.nextElementSibling.classList.add('active');
-    
-    // Simulate progress
-    let width = 0;
-    const interval = setInterval(() => {
-      width += 5;
-      btn.nextElementSibling.style.width = Math.min(width, 100) + '%';
-      if (width >= 100) clearInterval(interval);
-    }, 1000);
-    
-    // Store interval for cleanup
-    btn.dataset.progressInterval = interval;
-  }).catch(err => {
-    alert('无法访问麦克风，请允许麦克风权限。');
-    btn.classList.remove('recording');
-  });
+    let w = 0;
+    const interval = setInterval(() => { w+=5; btn.nextElementSibling.style.width = Math.min(w,100)+'%'; if(w>=100)clearInterval(interval); }, 1000);
+    btn.dataset.interval = interval;
+  }).catch(() => { alert('无法访问麦克风，请允许权限。'); btn.classList.remove('recording'); });
 }
 
-function stopRecording(btn, day) {
+function stopRec(btn, day) {
   if (mediaRecorder && mediaRecorder.state === 'recording') {
     mediaRecorder.stop();
-    clearInterval(parseInt(btn.dataset.progressInterval));
+    clearInterval(parseInt(btn.dataset.interval));
   }
 }
 
-function playRecording(day, idx) {
+function playRec(day, idx) {
   const rec = state.recordings[day] && state.recordings[day][idx];
   if (!rec) return;
-  const url = rec.blobUrl || (rec.dataUrl ? rec.dataUrl : null);
+  const url = rec.blobUrl || (rec.dataUrl || null);
   if (!url) return;
-  
   const modal = document.getElementById('modal');
   const body = document.getElementById('modalBody');
-  body.innerHTML = `<h3>🎤 Day${day} 录音</h3>
-    <p style="color:var(--text-dim);margin-bottom:12px;">时长：${Math.round(rec.duration)}秒</p>
-    <audio controls style="width:100%;" src="${url}"></audio>`;
+  body.innerHTML = '<h3>🎤 Day'+day+' 录音</h3><p style="color:var(--text-dim);margin-bottom:12px;">时长：'+Math.round(rec.duration)+'秒</p><audio controls style="width:100%;" src="'+url+'"></audio>';
   modal.classList.add('show');
 }
 
-function deleteRecording(day, idx) {
+function delRec(day, idx) {
   if (state.recordings[day]) {
     state.recordings[day].splice(idx, 1);
     if (state.recordings[day].length === 0) delete state.recordings[day];
@@ -1534,14 +821,11 @@ function deleteRecording(day, idx) {
   }
 }
 
-// ========== GO TO DAY ==========
+// ========== 跳转天 ==========
 function goToDay(day) {
   state.currentDay = day;
   saveState();
-  renderToday();
-  renderContent();
-  renderWeekList();
-  // Switch to today page
+  renderAll();
   document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
   document.querySelector('[data-page="today"]').classList.add('active');
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1549,21 +833,19 @@ function goToDay(day) {
   state.currentPage = 'today';
 }
 
-// ========== INIT ==========
+// ========== 初始化 ==========
 loadState();
 if (!state.currentDay || state.currentDay > 30) state.currentDay = computeToday();
 renderAll();
 
-// Keyboard shortcut: swipe left/right on mobile to navigate days
-let touchStart = 0;
-document.addEventListener('touchstart', e => {
-  touchStart = e.touches[0].clientX;
-});
+// Touch swipe
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
 document.addEventListener('touchend', e => {
-  const diff = e.changedTouches[0].clientX - touchStart;
-  if (Math.abs(diff) > 80) {
-    if (diff < 0 && state.currentDay < 30) goToDay(state.currentDay + 1);
-    if (diff > 0 && state.currentDay > 1) goToDay(state.currentDay - 1);
+  const d = e.changedTouches[0].clientX - tx;
+  if (Math.abs(d) > 80) {
+    if (d < 0 && state.currentDay < 30) goToDay(state.currentDay + 1);
+    if (d > 0 && state.currentDay > 1) goToDay(state.currentDay - 1);
   }
 });
 </script>
